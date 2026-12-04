@@ -7,6 +7,30 @@ export interface ProjectTextEs {
 }
 
 export const projectsEs: Record<string, ProjectTextEs> = {
+    lectr: {
+        label: "APP DE ESCRITORIO",
+        subtitle: "Lector y anotador de PDF",
+        workTitle: "Lectr - Lector y anotador de PDF",
+        description: "Un fork personal de LeedPDF, de Rudi K, convertido en una app de lectura: una biblioteca local que recuerda tu página, vista de libro, mejores notas al margen, un juego de progreso de lectura y una versión para Windows."
+    },
+    "leads-almeria": {
+        label: "AUTOMATIZACIÓN",
+        subtitle: "Herramienta de ventas para un estudio web",
+        workTitle: "Leads Almería - Herramienta de ventas local",
+        description: "Una mesa de ventas para un estudio web pequeño: ordena negocios locales por oportunidad y explica por qué, planifica visitas en un mapa y las convierte en propuestas y presupuestos. Diseñada y construida de principio a fin."
+    },
+    ekklesias: {
+        label: "FULL-STACK",
+        subtitle: "Registro de miembros para iglesias",
+        workTitle: "Ekklesias - Registro de miembros para iglesias",
+        description: "Un registro de miembros para varias iglesias: cada persona se apunta desde su móvil con una tarjeta NFC o un QR y elige cada permiso, y el equipo hace el seguimiento desde su panel. Un MVP de demostración, diseñado y construido de principio a fin."
+    },
+    "punto-de-vida": {
+        label: "DISEÑO Y DESARROLLO WEB",
+        subtitle: "Web de iglesia",
+        workTitle: "Punto de Vida - Web de iglesia",
+        description: "Una web en español, inglés, alemán y árabe para una iglesia evangélica de Benahadux, con cuenta atrás para el culto del domingo y temas claro y oscuro. Diseñada y construida de principio a fin."
+    },
     "learn-by-doing": {
         label: "HERRAMIENTAS DE IA",
         subtitle: "Plugin de aprendizaje para Claude Code",

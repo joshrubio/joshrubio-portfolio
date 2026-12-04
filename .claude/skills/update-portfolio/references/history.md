@@ -54,6 +54,24 @@ Learned from `git log` of this repo. **Append a new entry at the end of every pa
 - **Lessons:** (1) the dev server returns random 500s when many routes compile at once; re-run only the failing routes before suspecting the code. (2) Restoring an old page next to its new copy creates a duplicate route and poisons the dev cache; restart the server and clear `.next/dev` and `.next/types`. (3) `tailwind-merge` drops a custom font-size when it sits next to a text color unless it is registered in `lib/cn.ts`. (4) Git Bash rewrites arguments that look like paths; set `MSYS_NO_PATHCONV=1` when passing a regex starting with `/`.
 - **Left open:** the pricing FAQ answers are template filler (the same sentence about energy-efficient homes six times), services cards 3 and 4 have no description, and the plan prices are unverified; the template stock mockups of `/services` were dropped on purpose.
 
+## Pass of 2026-12-04 in detail
+
+- Added Ekklesias (first) and Punto de Vida (second) at the top of the grid. A third project was announced by the user and not yet given.
+- Ekklesias: local folder `D:\Coding\Record`, repo `joshrubio/ekklesias` (public), `ekklesias.vercel.app`. The live landing works but `/c/lifepoint` and `/r/lifepoint` return 404 there, so the page links it as "Product Page" and says the demo church runs locally. `PLAN-FUTURO.md` is private: never publish its content. The admin panel is Spanish only.
+- Punto de Vida: local folder `punto-de-vida-website`, private repo, `punto-de-vida-website.vercel.app`. Its photos show church members and children: the captures swap them (puppeteer request interception) for wide group shots, mask the church phone and skip the team section and footer. Pending content on the live site: bank details, contact channels, two meeting times, team names.
+- **Resource use matters.** The user runs several sessions on one machine and asked not to leave servers, ports or containers running. Start a server only for the capture or check that needs it, stop it right after, and run Supabase with `-x studio,realtime,edge-runtime,logflare,vector,imgproxy,postgres-meta,supavisor`.
+- **Sandbox Supabase beside the user's own:** change `project_id` and move the ports (5432x to 5532x) in the copy's `supabase/config.toml`; finish with `supabase stop --no-backup`. Never run a project's `demo:reset` against the user's database.
+- A stale Docker socket made Docker Desktop quit on start; opening it by hand fixed it. Ask the user instead of deleting Docker files.
+- The machine is slow on a first dev compile (over a minute) and image optimisation: wait for `main img` to be `complete` before judging a screenshot, or images look blank.
+- Pre-existing, left alone: a hydration error with reduced motion (also on older case studies) and a duplicate React key "Proyectos" on `/es`.
+- Thumbnails for UI projects: a `card.webp` of 1536x864 (eyebrow, title, one line, three pills, tilted screenshot).
+- Third project: Leads Almería (private repo, local Flask tool for the Tentwright studio, no live site). No GitHub link, no code excerpts. User decisions: name Tentwright without contact data, and describe its input only as public listings of local businesses.
+- Never read or copy its data folder. Screenshots come from a sandbox copy of the code seeded with invented businesses, example prices and discounts and a placeholder `.example` email; temporary `.claude/launch.json` entry on a spare port, restored afterwards.
+- Local Python apps: copy the code to the scratchpad, point nothing at the real database, run with the project's own venv and `-B`. Give every invented business a unique word or the app groups them as one multi-site owner.
+- Fourth project: Lectr (`joshrubio/Lectr`, private, local folder `D:\Programs\LeedPDF-Web\app`), a fork of LeedPDF by Rudi K (AGPL-3.0). **For a fork, credit the author and separate inherited from added** (a meta tile, a section and a button to the original). Never open the sibling `backups` or `browser-profile` folders.
+- A static web build can be captured with no server and no port: puppeteer request interception serving `build/` on a fake `https://<app>.test` origin, with a scratch profile. Sample documents were invented PDFs printed from HTML (`outline: true` gives chapters).
+- In canvas apps, click inside the page and check the editor has focus before typing, or the keystrokes run keyboard shortcuts. View preferences persist between capture runs.
+
 ## Project sources and relationships
 
 | Project | Repo | Visibility | Live | Notes |
@@ -66,4 +84,8 @@ Learned from `git log` of this repo. **Append a new entry at the end of every pa
 | Carmen Zambrano portfolio | `carmenmazambrano.nl` | private | carmenmazambrano.nl | Replaced the WordPress site |
 | RX Library, PharmacyTime, HeyTides, The Long Run | client work (Proventheory) | private | | Describe the work, not internal data |
 | Lifepoint Church | built with Oswaldo | | iglesialifepoint.com | v1 WordPress, v2 custom platform |
+| Ekklesias | `ekklesias` | public | ekklesias.vercel.app | Local folder `Record`; demo church not online |
+| Punto de Vida | `punto-de-vida-website` | private | punto-de-vida-website.vercel.app | Church website; photos of members, see the 2026-12-04 pass |
 | Pan de Vida | `Pandevida` | public | pandevidaparati.com | Local folder `Pandevida`; client work; footer of the live site shows real contacts, never capture it |
+| Leads Almería | `leads-almeria` | private | none (local tool) | Client Tentwright; never touch its data folder |
+| Lectr | `Lectr` | private | none (local app) | Fork of `rudi-q/leed_pdf_viewer`; local folder `D:\Programs\LeedPDF-Web` |
