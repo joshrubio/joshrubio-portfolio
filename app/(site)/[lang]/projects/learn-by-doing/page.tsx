@@ -42,7 +42,7 @@ export default function LearnByDoing() {
         <ProjectPage>
             <ProjectHeader
                 badge={{ label: "View on GitHub", href: "https://github.com/joshrubio/learn-by-doing" }}
-                status="Prototype · v0.9.0 · November 2026"
+                status="Prototype · v0.9.1 · November 2026"
                 title="Learn by Doing - A Claude Code Plugin"
                 summary="Most of your code will be written by AI. What you need is the ability to read it, review it and decide. This plugin turns every commit Claude makes into a few short lessons, and a study space that remembers what you know."
                 meta={[
