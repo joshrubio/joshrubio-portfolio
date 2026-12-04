@@ -149,7 +149,7 @@ export default function Lectr() {
                 <Section title={SECTIONS[8]}>
                     <StatTiles
                         items={[
-                            { value: "19", label: "commits on top of LeedPDF v2.35.0" },
+                            { value: "20", label: "commits on top of LeedPDF v2.35.0" },
                             { value: "56", label: "badges to earn" },
                             { value: "10", label: "animated avatars" },
                             { value: "2", label: "ways to run it: web and Windows" },
