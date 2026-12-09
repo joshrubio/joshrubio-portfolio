@@ -93,6 +93,7 @@ const es: Dictionary = {
 			efset: "Certificado de inglés EF SET (C2)",
 			stroke: "Marca . Marketing . Interfaz de usuario",
 			jobs: [
+				{ period: "Jun 2026 - Actualidad", role: "Ingeniero de LLM", company: "Proyectos personales: Teller, Conquest, Siegfried, Pressroom, Learn by Doing" },
 				{ period: "Mar 2026 - Actualidad", role: "Diseñador UX/UI y desarrollador frontend", company: "Proven Theory (Freelance)" },
 				{ period: "Mar 2026 - Actualidad", role: "Ingeniero de software fullstack, entrenamiento de IA", company: "Scale AI" },
 				{ period: "Nov 2025 - Actualidad", role: "Diseñador UX/UI y desarrollador PHP", company: "Upwork (Freelance)" },

@@ -66,7 +66,7 @@ export const skillItems: readonly (readonly string[])[] = [
 	["Node.js", "Express", "Python", "PHP"],
 	["MySQL", "PostgreSQL", "MongoDB"],
 	["Git", "Docker", "AWS", "Heroku", "Claude Code"],
-	["RESTful APIs", "GraphQL", "Agile Methodologies"],
+	["RAG", "MCP", "Context Engineering", "RESTful APIs", "GraphQL", "Agile Methodologies"],
 ]
 
 export const experienceStart = new Date(2022, 0, 1)

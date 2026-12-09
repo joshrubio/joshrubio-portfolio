@@ -93,6 +93,7 @@ const en = {
 			efset: "EF SET English Certificate (C2)",
 			stroke: "Branding . Marketing . User Interface",
 			jobs: [
+				{ period: "Jun 2026 - Present", role: "LLM Engineer", company: "Personal Projects: Teller, Conquest, Siegfried, Pressroom, Learn by Doing" },
 				{ period: "Mar 2026 - Present", role: "UX/UI Designer & Frontend Developer", company: "Proven Theory (Freelance)" },
 				{ period: "Mar 2026 - Present", role: "Fullstack Software Engineer, AI Training", company: "Scale AI" },
 				{ period: "Nov 2025 - Present", role: "UX/UI Designer & PHP Developer", company: "Upwork (Freelance)" },

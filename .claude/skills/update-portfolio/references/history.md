@@ -72,6 +72,14 @@ Learned from `git log` of this repo. **Append a new entry at the end of every pa
 - A static web build can be captured with no server and no port: puppeteer request interception serving `build/` on a fake `https://<app>.test` origin, with a scratch profile. Sample documents were invented PDFs printed from HTML (`outline: true` gives chapters).
 - In canvas apps, click inside the page and check the editor has focus before typing, or the keystrokes run keyboard shortcuts. View preferences persist between capture runs.
 
+## Pass of 2026-12-09 in detail
+
+- Request: show the "LLM Engineer" experience built through personal projects (Teller, Conquest, Siegfried, Pressroom, Learn by Doing). All five already had case studies, so the pass only touched the Resume and Skills of the home page, in both languages. No new project, no new assets.
+- The Resume is plain data: `home.resume.jobs` in `i18n/dictionaries/en.ts` and `es.ts` (period, role, company), rendered by `HomeResume` and `ResumeEntry`; no component change needed. New first entry: "LLM Engineer", "Jun 2026 - Present", company line "Personal Projects: Teller, Conquest, Siegfried, Pressroom, Learn by Doing". The start date is Teller's first commit (2026-06-17); the others began on 2026-08-27 (Conquest), 2026-10-07 (Siegfried), 2026-10-29 (Pressroom) and 2026-11-08 (Learn by Doing). Dates come from `git fetch --depth=2000` plus `git log --reverse`.
+- Skills live in `data/site.ts` (`skillItems`, language neutral). Added to "Others": RAG (Siegfried: Voyage AI embeddings and pgvector), MCP (Learn by Doing, `scripts/mcp-server.js`) and Context Engineering (Teller, nodes declare `load-with`). Each one was checked in the code before listing it.
+- Lessons: a fresh clone has no `node_modules` (`npm ci` first). `next dev` rewrites `next-env.d.ts` and creates an untracked `AGENTS.md`; restore and delete both before committing, and before any `git stash pop`, which aborts otherwise. At baseline the home page is 410 px wide on a 390 px phone viewport, so that overflow is not caused by a pass. `Reveal` panels stay hidden in an element screenshot until scrolled into view, so scroll through the section first.
+- Left open: not committed or pushed (the live site only changes after a push), CV not updated with the LLM Engineer role, no blog post.
+
 ## Project sources and relationships
 
 | Project | Repo | Visibility | Live | Notes |
