@@ -26,6 +26,12 @@
 
 	/* First visit: the chooser is on screen from the first paint, before React opens it as a
 	modal (see doorScript in lib/door.ts). */
+	/* The page under the chooser must not scroll behind it. */
+	html[data-door="open"],
+	html:has(dialog.door[open]) {
+		overflow: hidden;
+	}
+
 	html[data-door="open"] body {
 		visibility: hidden;
 	}

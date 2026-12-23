@@ -6,6 +6,9 @@ import { JoshueCard, PortfolioCard } from "@/components/molecules/DoorCards"
 import { doorChosen, hideDoor, markDoorChosen, takeDoorReturn } from "@/lib/door"
 import { joshueFonts } from "@/lib/joshue-fonts"
 
+// Covers the whole screen behind the hovered card: blurs it and lights it with that side's colour.
+const backdrop = "pointer-events-none fixed inset-0 hidden opacity-0 backdrop-blur-md transition-opacity duration-500 md:block md:group-hover:opacity-100"
+
 /** First visit to the home page: the portfolio stays underneath, the other door leaves for /recursos. */
 export function DoorChooser() {
 	const ref = useRef<HTMLDialogElement>(null)
@@ -39,10 +42,12 @@ export function DoorChooser() {
 		>
 			{/* One half per side of the brand: stacked on phones, side by side from md up. */}
 			<div className="flex min-h-full flex-col md:flex-row">
-				<div className="paper-grid flex flex-1 items-center justify-center p-3 md:p-8">
+				<div className="group paper-grid relative flex flex-1 items-center justify-center p-3 md:p-8 md:hover:z-20">
+						<div aria-hidden className={`${backdrop} glow-accent`} />
 					<PortfolioCard onChoose={stay} />
 				</div>
-				<div className={`${joshueFonts} md-grid flex flex-1 items-center justify-center p-3 md:p-8`}>
+				<div className={`${joshueFonts} group md-grid relative flex flex-1 items-center justify-center p-3 md:p-8 md:hover:z-20`}>
+						<div aria-hidden className={`${backdrop} glow-md`} />
 					<JoshueCard onChoose={markDoorChosen} />
 				</div>
 			</div>

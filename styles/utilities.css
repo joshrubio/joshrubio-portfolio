@@ -41,3 +41,20 @@
 	background-image: linear-gradient(var(--color-md-panel) 1px, transparent 1px), linear-gradient(90deg, var(--color-md-panel) 1px, transparent 1px);
 	background-size: 2rem 2rem;
 }
+
+@utility glow-accent {
+	background-image: radial-gradient(circle at center, color-mix(in oklab, var(--color-accent) 45%, transparent), transparent 65%);
+}
+
+@utility glow-md {
+	background-image: radial-gradient(circle at center, color-mix(in oklab, var(--color-md-accent) 45%, transparent), transparent 65%);
+}
+
+@keyframes heartbeat {
+	0%, 30%, 70%, 100% { scale: 1; }
+	15%, 45% { scale: 1.025; }
+}
+
+@utility heartbeat {
+	animation: heartbeat 1.4s ease-in-out 0.5s infinite;
+}
