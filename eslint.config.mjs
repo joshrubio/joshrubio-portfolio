@@ -7,7 +7,7 @@ const composeOnlyFiles = ["app/(site)/**/*.{ts,tsx}", "components/organisms/**/*
 export default defineConfig([
 	...nextVitals,
 	...nextTypescript,
-	globalIgnores([".next/**", "out/**", "node_modules/**", "next-env.d.ts"]),
+	globalIgnores([".next/**", "out/**", ".wrangler/**", "node_modules/**", "next-env.d.ts"]),
 	{
 		rules: {
 			"react/no-unescaped-entities": "off",

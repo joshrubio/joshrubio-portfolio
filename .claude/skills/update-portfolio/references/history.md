@@ -89,3 +89,9 @@ Learned from `git log` of this repo. **Append a new entry at the end of every pa
 | Pan de Vida | `Pandevida` | public | pandevidaparati.com | Local folder `Pandevida`; client work; footer of the live site shows real contacts, never capture it |
 | Leads Almería | `leads-almeria` | private | none (local tool) | Client Tentwright; never touch its data folder |
 | Lectr | `Lectr` | private | none (local app) | Fork of `rudi-q/leed_pdf_viewer`; local folder `D:\Programs\LeedPDF-Web` |
+
+## Move to Cloudflare Workers (branch joshue.md)
+
+- Static export plus `worker/`; `proxy.ts` removed; `next/image` unoptimized. Do not merge into `main` while Vercel still serves the domain.
+- On Windows the export writes prefetch files as nested folders; `scripts/flatten-segments.mjs` renames them.
+- The home portrait no longer tilts on hover (the user asked).

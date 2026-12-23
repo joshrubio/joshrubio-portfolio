@@ -57,7 +57,7 @@ npm run dev
 # Build for production
 npm run build
 
-# Start production server
+# Serve the last build with the Worker
 npm start
 
 # Run ESLint
@@ -86,7 +86,7 @@ josh-portfolio/
 │   ├── projects.ts       # Single source of truth for all projects
 │   └── projects.es.ts    # Spanish text of the project cards
 ├── i18n/                 # Languages: config, dictionaries (en.ts, es.ts), provider, preferences
-├── proxy.ts              # Serves English without a prefix and Spanish under /es
+├── worker/               # Cloudflare Worker: languages and old addresses
 ├── public/               # Static assets
 │   └── assets/imgs/projects/<slug>/   # Thumbnail and case-study images per project
 ├── package.json          # Dependencies and scripts
@@ -121,26 +121,27 @@ Projects are defined once in `data/projects.ts` and rendered automatically in th
 
 ## 🌐 Languages
 
-The site has English (default, no prefix, so every existing URL is unchanged) and Spanish under `/es`. `proxy.ts` rewrites unprefixed paths to `/en/...` and redirects `/en/...` to the unprefixed path; the pages live in `app/(site)/[lang]/`.
+The site has English (default, no prefix, so every existing URL is unchanged) and Spanish under `/es`. The pages live in `app/(site)/[lang]/` and are exported as static files under `/en` and `/es`; `worker/index.js` serves unprefixed paths from `/en` and redirects `/en/...` to the unprefixed path. `next dev` gets the same rules from `next.config.mjs`.
 
 - **Translated:** the site chrome (menu, footer, language switch), the home page, `/work` and the project cards. Strings live in `i18n/dictionaries/en.ts` and `es.ts`, which must have the same shape (TypeScript enforces it). Internal links go through `components/atoms/LocaleLink.tsx`, which adds the `/es` prefix.
 - **English only:** case studies, blog posts, services and pricing. Their chrome is in the chosen language.
 - **Switch:** `EN | ES` in the navbar. Choosing Spanish shows a notice the first time (saying that most content is English and where the translate button is); it is remembered in `localStorage`.
 - **Translate button (navbar):** translates the content of the current page with the browser's built-in Translator API (on the device, Chrome 138+ and desktop Edge), or opens Google Translate where the API is missing. The first click also shows a module explaining it. The browser remembers the visitor's language (`localStorage`: `preferred-language`); when a later page is in another language, a dialog offers to translate it (with "always translate" and "not now" options; any answer silences the offer for 30 days). No extra permanent button is needed.
-- **Adding a language:** add it to `i18n/config.ts`, create its dictionary and its `projects.<code>.ts`, and check `proxy.ts`.
+- **Adding a language:** add it to `i18n/config.ts`, create its dictionary and its `projects.<code>.ts`, and check `worker/index.js`.
 
 ### Adding projects with Claude Code
 
 The workflow above is also captured as a project skill, `.claude/skills/update-portfolio/`. It holds the structure and tone of the case studies, how screenshots and diagrams are produced, a privacy checklist and a log of earlier passes, and it is updated at the end of each pass. Ask Claude Code to "add my new projects to the portfolio" and it will read it first.
 
-### Manual Deployment
+### Deployment (Cloudflare Workers)
 
 ```bash
-# Build the project
-npm run build
+# Build the static site into out/ and serve it with the Worker on this machine
+npm run preview
 
-# Start the production server
-npm start
+# Publish to Cloudflare (asks you to sign in the first time)
+npm run build
+npx wrangler deploy
 ```
 
 ## 🔧 Configuration

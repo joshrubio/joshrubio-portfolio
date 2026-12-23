@@ -5,7 +5,7 @@ import { getDictionary } from "@/i18n/dictionaries"
 
 const siteUrl =
 	process.env.NEXT_PUBLIC_SITE_URL ||
-	(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
+	(process.env.NODE_ENV === "production" ? "https://www.joshrubio.es" : "http://localhost:3000")
 
 const shareImage = { url: "/assets/imgs/og-image.png", width: 1200, height: 630, alt: "Josh D. Rubio, Product Designer and Fullstack Developer" }
 

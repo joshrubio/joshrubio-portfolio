@@ -1,20 +1,31 @@
-const retiredTemplatePages = ["/index-2", "/index-3", "/work-single", "/legacy-home"]
-const redirectedToBlog = ["/blog", "/blog-details"]
+import { redirects } from "./worker/redirects.mjs"
 
+const isDev = process.env.NODE_ENV === "development"
+
+// The build is a static export served by Cloudflare, where worker/index.js handles languages
+// and old addresses. next dev has no Worker, so the same rules are declared here for it.
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-	async redirects() {
-		return [
-			...retiredTemplatePages.flatMap((source) => [
-				{ source, destination: "/", permanent: true },
-				{ source: `/es${source}`, destination: "/es", permanent: true },
-			]),
-			...redirectedToBlog.flatMap((source) => [
-				{ source, destination: "/blog-list", permanent: true },
-				{ source: `/es${source}`, destination: "/es/blog-list", permanent: true },
-			]),
-		]
-	},
+	images: { unoptimized: true },
+	...(isDev
+		? {
+				async redirects() {
+					return [
+						...redirects.map((entry) => ({ ...entry, permanent: true })),
+						{ source: "/en", destination: "/", permanent: true },
+						{ source: "/en/:path*", destination: "/:path*", permanent: true },
+					]
+				},
+				async rewrites() {
+					return {
+						beforeFiles: [
+							{ source: "/", destination: "/en" },
+							{ source: "/:path((?!es$|es/|en$|en/|_next/|assets/|__next)[^.]*)", destination: "/en/:path" },
+						],
+					}
+				},
+			}
+		: { output: "export" }),
 }
 
 export default nextConfig

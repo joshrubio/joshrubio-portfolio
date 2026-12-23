@@ -8,7 +8,6 @@ import { SplitText } from "@/components/atoms/SplitText"
 import { Stack } from "@/components/atoms/Stack"
 import { Tag } from "@/components/atoms/Tag"
 import { Text } from "@/components/atoms/Text"
-import { Tilt } from "@/components/atoms/Tilt"
 import { HeroStage } from "@/components/molecules/HeroStage"
 import { Scribbled } from "@/components/molecules/Scribbled"
 import { Section } from "@/components/molecules/Section"
@@ -22,11 +21,9 @@ export interface HomeHeroProps {
 
 export function HomeHero({ copy }: HomeHeroProps) {
 	const photo = (
-		<Tilt max={4}>
-			<Reveal direction="pop" delay={0.2}>
-				<Cutout photo="portrait" alt={copy.photoAlt} size="hero" outline="none" priority sizes="(min-width: 1280px) 36rem, (min-width: 1024px) 26rem, 70vw" />
-			</Reveal>
-		</Tilt>
+		<Reveal direction="pop" delay={0.2}>
+			<Cutout photo="portrait" alt={copy.photoAlt} size="hero" outline="none" priority sizes="(min-width: 1280px) 36rem, (min-width: 1024px) 26rem, 70vw" />
+		</Reveal>
 	)
 
 	return (
