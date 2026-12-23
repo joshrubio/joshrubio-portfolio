@@ -24,6 +24,17 @@
 		overflow-x: clip;
 	}
 
+	html[data-brand="joshue"] {
+		background-color: var(--color-md-bg);
+		color: var(--color-md-text);
+		color-scheme: dark;
+		font-family: var(--font-md);
+	}
+
+	html[data-brand="joshue"] body {
+		background-image: none;
+	}
+
 	::selection {
 		background-color: var(--color-accent);
 		color: var(--color-white);

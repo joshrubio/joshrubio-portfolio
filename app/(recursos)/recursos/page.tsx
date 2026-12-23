@@ -1,11 +1,13 @@
-import { PageHero } from "@/components/molecules/PageHero"
+import { ResourcesIntro } from "@/components/molecules/ResourcesIntro"
 
 export default function Resources() {
 	return (
-		<PageHero
-			label="joshue.md"
+		<ResourcesIntro
+			label="Joshue.md"
 			title="Recursos"
-			summary="Aquí estarán las guías, descargas, vídeos y enlaces. Todavía no hay nada publicado."
+			summary="Lo que ves en mis redes, con las instrucciones incluidas. Estoy llenando las carpetas: todavía no hay nada publicado."
+			folders={["skills", "tools", "recursos", "automatizaciones"]}
+			status="pronto"
 		/>
 	)
 }

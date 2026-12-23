@@ -1,14 +1,10 @@
 "use client"
 
-import Link from "next/link"
 import { useEffect, useRef } from "react"
 
-import { Heading } from "@/components/atoms/Heading"
-import { Text } from "@/components/atoms/Text"
+import { JoshueCard, PortfolioCard } from "@/components/molecules/DoorCards"
 import { doorChosen, markDoorChosen } from "@/lib/door"
-
-const doorStyles =
-	"flex flex-1 flex-col items-center justify-center gap-3 border-2 border-ink p-8 text-center shadow-sticker transition-transform duration-snap ease-snap hover:-translate-x-0.5 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:p-14"
+import { joshueFonts } from "@/lib/joshue-fonts"
 
 /** First visit to the home page: the portfolio stays underneath, the other door leaves for /recursos. */
 export function DoorChooser() {
@@ -30,26 +26,23 @@ export function DoorChooser() {
 	return (
 		<dialog
 			ref={ref}
-			aria-label="Portfolio or Recursos"
+			aria-label="Portfolio or Joshue.md"
 			data-no-translate
 			onCancel={markDoorChosen}
-			className="m-0 h-dvh max-h-none w-dvw max-w-none border-0 bg-paper p-0 text-ink open:flex"
+			className="m-0 h-dvh max-h-none w-dvw max-w-none border-0 bg-paper p-0 text-ink"
 		>
-			<div className="m-auto flex w-full max-w-4xl flex-col gap-6 p-6 md:flex-row">
-				<button type="button" lang="en" onClick={stay} className={`${doorStyles} bg-paper`}>
-					<Heading as="span" size="title" width="condensed">
-						Portfolio
-					</Heading>
-					<Text as="span" align="center">Product design and full-stack work</Text>
-				</button>
-				<Link href="/recursos" lang="es" onClick={markDoorChosen} className={`${doorStyles} bg-accent`}>
-					<Heading as="span" size="title" width="condensed" tone="paper">
-						Recursos
-					</Heading>
-					<Text as="span" tone="white" align="center">
-						Guías, descargas y herramientas en español
-					</Text>
-				</Link>
+			{/* One half per side of the brand: stacked on phones, side by side from md up. */}
+			<div className="flex min-h-full flex-col md:flex-row">
+				<div className="paper-grid flex flex-1 items-center justify-center p-6 md:p-10">
+					<div className="flex w-full max-w-md md:h-full md:max-h-[46rem]">
+						<PortfolioCard onChoose={stay} />
+					</div>
+				</div>
+				<div className={`${joshueFonts} flex flex-1 items-center justify-center bg-md-bg p-6 md:p-10`}>
+					<div className="flex w-full max-w-md md:h-full md:max-h-[46rem]">
+						<JoshueCard onChoose={markDoorChosen} />
+					</div>
+				</div>
 			</div>
 		</dialog>
 	)

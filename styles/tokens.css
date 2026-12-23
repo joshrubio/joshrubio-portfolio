@@ -23,6 +23,13 @@
 	--color-term-yellow: #f59e0b;
 	--color-term-green: #22c55e;
 	--color-black: #000000;
+	/* joshue.md brand, dark base. */
+	--color-md-bg: #101119;
+	--color-md-panel: #1b1d29;
+	--color-md-text: #f4f3fa;
+	--color-md-soft: #a8a9bd;
+	--color-md-accent: #b6a8ff;
+	--color-md-line: #36384a;
 	--color-transparent: transparent;
 	--color-current: currentColor;
 
@@ -30,6 +37,8 @@
 	--font-body: var(--font-archivo), system-ui, sans-serif;
 	--font-mono: var(--font-dm-mono), ui-monospace, monospace;
 	--font-hand: var(--font-caveat), cursive;
+	--font-md: var(--font-geist), system-ui, sans-serif;
+	--font-md-mono: var(--font-plex-mono), ui-monospace, monospace;
 
 	--text-display: clamp(3.25rem, 9.5vw, 8.5rem);
 	--text-display--line-height: 0.82;

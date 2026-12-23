@@ -29,3 +29,9 @@
 @utility sticker-outline-ink {
 	filter: drop-shadow(3px 0 0 var(--color-ink)) drop-shadow(-3px 0 0 var(--color-ink)) drop-shadow(0 3px 0 var(--color-ink)) drop-shadow(0 -3px 0 var(--color-ink));
 }
+
+@utility paper-grid {
+	background-color: var(--color-paper);
+	background-image: linear-gradient(var(--color-paper-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-paper-grid) 1px, transparent 1px);
+	background-size: 2rem 2rem;
+}
