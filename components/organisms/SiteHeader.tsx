@@ -4,6 +4,7 @@ import { Button } from "@/components/atoms/Button"
 import { Stack } from "@/components/atoms/Stack"
 import { BrandMark } from "@/components/molecules/BrandMark"
 import { HeaderBar } from "@/components/molecules/HeaderBar"
+import { DoorButton } from "@/components/molecules/DoorButton"
 import { LanguageSwitch } from "@/components/molecules/LanguageSwitch"
 import { MobileNav } from "@/components/molecules/MobileNav"
 import { NavLink } from "@/components/molecules/NavLink"
@@ -29,6 +30,7 @@ export function SiteHeader() {
 			}
 			actions={
 				<>
+					<DoorButton />
 					<TranslateButton />
 					<LanguageSwitch />
 					<Button href="/#contact" size="sm">
@@ -38,6 +40,7 @@ export function SiteHeader() {
 			}
 			compact={
 				<>
+					<DoorButton />
 					<TranslateButton />
 					<LanguageSwitch />
 				</>

@@ -3,7 +3,7 @@ import type { ReactNode } from "react"
 
 import { cn } from "@/lib/cn"
 
-export const iconNames = ["arrow-right", "arrow-left", "arrow-up-right", "download", "mail", "phone", "github", "linkedin", "menu", "close", "quote", "translate", "undo", "loader", "plus", "minus", "check"] as const
+export const iconNames = ["arrow-right", "arrow-left", "arrow-up-right", "download", "mail", "phone", "github", "linkedin", "menu", "close", "quote", "translate", "undo", "loader", "plus", "minus", "check", "split"] as const
 
 export type IconName = (typeof iconNames)[number]
 
@@ -41,6 +41,7 @@ const iconPaths: Record<IconName, ReactNode> = {
 	plus: <path d="M12 5v14M5 12h14" />,
 	minus: <path d="M5 12h14" />,
 	check: <path d="M5 13l4 4L19 7" />,
+	split: <path d="M3 4h18v16H3zM12 4v16" />,
 }
 
 const iconStyles = cva("shrink-0", {

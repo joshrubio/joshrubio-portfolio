@@ -24,6 +24,24 @@
 		overflow-x: clip;
 	}
 
+	/* First visit: the chooser is on screen from the first paint, before React opens it as a
+	modal (see doorScript in lib/door.ts). */
+	html[data-door="open"] body {
+		visibility: hidden;
+	}
+
+	html[data-door="open"] .door {
+		visibility: visible;
+	}
+
+	html[data-door="open"] .door:not([open]) {
+		display: block;
+		position: fixed;
+		inset: 0;
+		z-index: 100;
+		overflow: auto;
+	}
+
 	html[data-brand="joshue"] {
 		background-color: var(--color-md-bg);
 		color: var(--color-md-text);
