@@ -4,18 +4,18 @@ import type { ReactNode } from "react"
 import { JoshueMark } from "@/components/atoms/JoshueMark"
 import { Logo } from "@/components/atoms/Logo"
 
-// Hovering the card grows it, brings it to the middle of the screen, opens its descriptions and makes
-// it beat. The hover lives on the wrapper in DoorChooser, which stays put: if it lived on the card,
-// the card would slide from under the pointer and flicker.
+// Hovering the card opens it: it grows, brings it to the middle of the screen, opens its descriptions and makes
+// it beat. DoorChooser decides which one is open, from the wrapper, which stays put: a CSS hover on the
+// card would let it slide from under the pointer and flicker.
 // Only position, scale and the descriptions' height move. The width never changes, so no line of text
 // rewraps halfway through the animation.
 const motion = "duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-const card = `relative flex w-full max-w-sm flex-col items-start gap-3 p-4 text-left transition-[translate,scale] ${motion} focus-visible:outline-2 focus-visible:outline-offset-4 md:absolute md:top-1/2 md:left-1/2 md:min-h-[30rem] md:max-w-none md:-translate-x-1/2 md:-translate-y-1/2 md:gap-2.5 md:p-5 md:group-hover:scale-[1.03] md:group-hover:motion-safe:heartbeat`
+const card = `relative flex w-full max-w-sm flex-col items-start gap-3 p-4 text-left transition-[translate,scale] ${motion} focus-visible:outline-2 focus-visible:outline-offset-4 md:absolute md:top-1/2 md:left-1/2 md:min-h-[30rem] md:max-w-none md:-translate-x-1/2 md:-translate-y-1/2 md:gap-2.5 md:p-5 md:group-data-[open]:scale-[1.03] md:group-data-[open]:motion-safe:heartbeat`
 
-/** Collapsed until the half is hovered; phones keep the short card. */
+/** Collapsed until the card is open; phones keep the short card. */
 function Reveal({ children }: { children: ReactNode }) {
 	return (
-		<span className={`hidden grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] ${motion} md:grid md:group-hover:grid-rows-[1fr] md:group-hover:opacity-100`}>
+		<span className={`hidden grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] ${motion} md:grid md:group-data-[open]:grid-rows-[1fr] md:group-data-[open]:opacity-100`}>
 			<span className="overflow-hidden">{children}</span>
 		</span>
 	)
@@ -31,7 +31,7 @@ const offer = [
 /** The commercial side, in the portfolio's own style. */
 export function PortfolioCard({ onChoose }: { onChoose: () => void }) {
 	return (
-		<button type="button" lang="en" onClick={onChoose} className={`${card} cursor-pointer md:group-hover:translate-x-[calc(25vw-50%)] border-2 border-ink bg-paper text-ink shadow-sticker-accent focus-visible:outline-accent`}>
+		<button type="button" lang="en" onClick={onChoose} className={`${card} cursor-pointer md:group-data-[open]:translate-x-[calc(25vw-50%)] border-2 border-ink bg-paper text-ink shadow-sticker-accent focus-visible:outline-accent`}>
 			<span className="flex items-center gap-3">
 				<Logo />
 				<span className="font-display text-heading font-black uppercase font-stretch-[62%]">Portfolio</span>
@@ -66,7 +66,7 @@ const kit = [
 /** The personal side, written as if it were the file that defines an agent. */
 export function JoshueCard({ onChoose }: { onChoose: () => void }) {
 	return (
-		<Link href="/recursos" lang="es" onClick={onChoose} className={`${card} rounded-tile border border-md-line bg-md-panel md:group-hover:translate-x-[calc(-25vw-50%)] text-md-text shadow-panel focus-visible:outline-md-accent`}>
+		<Link href="/recursos" lang="es" onClick={onChoose} className={`${card} rounded-tile border border-md-line bg-md-panel md:group-data-[open]:translate-x-[calc(-25vw-50%)] text-md-text shadow-panel focus-visible:outline-md-accent`}>
 			<span className="hidden self-stretch rounded-tile bg-md-bg p-3 font-md-mono text-label leading-snug text-md-soft md:block">
 				---
 				<br />
