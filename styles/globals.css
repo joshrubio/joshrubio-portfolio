@@ -18,6 +18,12 @@
 		background-size: 2rem 2rem;
 	}
 
+	/* Blocks that slide in from the side start outside the page, which made phones wider than the
+	screen until they appeared. clip (not hidden) keeps sticky elements working. */
+	main {
+		overflow-x: clip;
+	}
+
 	::selection {
 		background-color: var(--color-accent);
 		color: var(--color-white);
