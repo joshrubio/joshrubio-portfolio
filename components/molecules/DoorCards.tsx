@@ -4,14 +4,18 @@ import type { ReactNode } from "react"
 import { JoshueMark } from "@/components/atoms/JoshueMark"
 import { Logo } from "@/components/atoms/Logo"
 
-// Hovering its half of the screen (not the card, which moves away from the pointer) grows the card,
-// brings it to the middle of the screen, opens its descriptions and makes it beat.
-const card = "relative z-10 flex w-full max-w-sm flex-col items-start gap-3 p-4 text-left transition-all duration-500 ease-snap focus-visible:outline-2 focus-visible:outline-offset-4 md:min-h-[30rem] md:gap-4 md:p-6 md:group-hover:max-w-xl md:group-hover:gap-2.5 md:group-hover:p-5 md:group-hover:motion-safe:heartbeat"
+// Hovering the card grows it, brings it to the middle of the screen, opens its descriptions and makes
+// it beat. The hover lives on the wrapper in DoorChooser, which stays put: if it lived on the card,
+// the card would slide from under the pointer and flicker.
+// Only position, scale and the descriptions' height move. The width never changes, so no line of text
+// rewraps halfway through the animation.
+const motion = "duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+const card = `relative flex w-full max-w-sm flex-col items-start gap-3 p-4 text-left transition-[translate,scale] ${motion} focus-visible:outline-2 focus-visible:outline-offset-4 md:absolute md:top-1/2 md:left-1/2 md:min-h-[30rem] md:max-w-none md:-translate-x-1/2 md:-translate-y-1/2 md:gap-2.5 md:p-5 md:group-hover:scale-[1.03] md:group-hover:motion-safe:heartbeat`
 
 /** Collapsed until the half is hovered; phones keep the short card. */
 function Reveal({ children }: { children: ReactNode }) {
 	return (
-		<span className="hidden grid-rows-[0fr] transition-all duration-500 ease-snap md:grid md:group-hover:grid-rows-[1fr]">
+		<span className={`hidden grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] ${motion} md:grid md:group-hover:grid-rows-[1fr] md:group-hover:opacity-100`}>
 			<span className="overflow-hidden">{children}</span>
 		</span>
 	)
@@ -27,7 +31,7 @@ const offer = [
 /** The commercial side, in the portfolio's own style. */
 export function PortfolioCard({ onChoose }: { onChoose: () => void }) {
 	return (
-		<button type="button" lang="en" onClick={onChoose} className={`${card} cursor-pointer md:group-hover:translate-x-[25vw] border-2 border-ink bg-paper text-ink shadow-sticker-accent focus-visible:outline-accent`}>
+		<button type="button" lang="en" onClick={onChoose} className={`${card} cursor-pointer md:group-hover:translate-x-[calc(25vw-50%)] border-2 border-ink bg-paper text-ink shadow-sticker-accent focus-visible:outline-accent`}>
 			<span className="flex items-center gap-3">
 				<Logo />
 				<span className="font-display text-heading font-black uppercase font-stretch-[62%]">Portfolio</span>
@@ -38,7 +42,7 @@ export function PortfolioCard({ onChoose }: { onChoose: () => void }) {
 			</span>
 			<span className="flex flex-wrap gap-2 md:flex-col md:gap-0 md:self-stretch md:border-t-2 md:border-ink">
 				{offer.map(([name, what]) => (
-					<span key={name} className="flex flex-col border-2 border-ink px-2 py-1 md:border-0 md:border-b-2 md:px-0 md:py-3 md:group-hover:py-2">
+					<span key={name} className="flex flex-col border-2 border-ink px-2 py-1 md:border-0 md:border-b-2 md:px-0 md:py-3">
 						<span className="font-mono text-label uppercase">{name}</span>
 						<Reveal>
 							<span className="block pt-1 font-body text-small text-ink-soft">{what}</span>
@@ -62,13 +66,13 @@ const kit = [
 /** The personal side, written as if it were the file that defines an agent. */
 export function JoshueCard({ onChoose }: { onChoose: () => void }) {
 	return (
-		<Link href="/recursos" lang="es" onClick={onChoose} className={`${card} rounded-tile border border-md-line bg-md-panel md:group-hover:-translate-x-[25vw] text-md-text shadow-panel focus-visible:outline-md-accent`}>
-			<span className="hidden self-stretch rounded-tile bg-md-bg p-3 font-md-mono text-label leading-relaxed text-md-soft md:block">
+		<Link href="/recursos" lang="es" onClick={onChoose} className={`${card} rounded-tile border border-md-line bg-md-panel md:group-hover:translate-x-[calc(-25vw-50%)] text-md-text shadow-panel focus-visible:outline-md-accent`}>
+			<span className="hidden self-stretch rounded-tile bg-md-bg p-3 font-md-mono text-label leading-snug text-md-soft md:block">
 				---
 				<br />
 				name: joshue
 				<br />
-				description: úsame si vienes de redes<span className="hidden md:group-hover:inline"> y quieres mis trucos</span>
+				description: úsame si vienes de redes y quieres mis trucos
 				<br />
 				---
 			</span>
@@ -77,13 +81,11 @@ export function JoshueCard({ onChoose }: { onChoose: () => void }) {
 			</span>
 			<span className="font-md text-body font-semibold">¿Me viste en un reel y quieres saber cómo se hace? Normal.</span>
 			<span className="font-md text-body text-md-soft">
-				Soy tu agente de cabecera.{" "}
-				<span className="md:group-hover:hidden">Vengo con todo encima y no pido café.</span>
-				<span className="hidden md:group-hover:inline">Vengo con todo lo que un buen agente lleva encima, y sin pedir café:</span>
+				Soy tu agente de cabecera. <span className="md:hidden">Vengo con todo encima y no pido café.</span><span className="max-md:hidden">Vengo con todo lo que un buen agente lleva encima, y sin pedir café:</span>
 			</span>
 			<span className="flex flex-wrap gap-2 md:flex-col md:gap-0 md:self-stretch md:border-t md:border-md-line">
 				{kit.map(([name, what]) => (
-					<span key={name} className="flex flex-col rounded-tile border border-md-line px-2 py-1 md:rounded-none md:border-0 md:border-b md:px-0 md:group-hover:py-2">
+					<span key={name} className="flex flex-col rounded-tile border border-md-line px-2 py-1 md:rounded-none md:border-0 md:border-b md:px-0">
 						<span className="font-md-mono text-label text-md-accent">{name}/</span>
 						<Reveal>
 							<span className="block pt-1 font-md text-small text-md-soft">{what}</span>

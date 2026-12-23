@@ -1,13 +1,24 @@
 "use client"
 
-import { useLayoutEffect, useRef } from "react"
+import { useLayoutEffect, useRef, type ReactNode } from "react"
 
 import { JoshueCard, PortfolioCard } from "@/components/molecules/DoorCards"
 import { doorChosen, hideDoor, markDoorChosen, takeDoorReturn } from "@/lib/door"
 import { joshueFonts } from "@/lib/joshue-fonts"
 
 // Covers the whole screen behind the hovered card: blurs it and lights it with that side's colour.
-const backdrop = "pointer-events-none fixed inset-0 hidden opacity-0 backdrop-blur-md transition-opacity duration-500 md:block md:group-hover:opacity-100"
+const backdrop = "pointer-events-none fixed inset-0 hidden opacity-0 backdrop-blur-md transition-opacity duration-700 md:block md:group-hover:opacity-100"
+
+/** The resting spot of a card: the only place that starts its hover. */
+function Door({ glow, children }: { glow: "glow-accent" | "glow-md"; children: ReactNode }) {
+	return (
+		// The delayed z-index keeps a card on top until it is back in place.
+		<div className="group relative z-0 flex w-full max-w-sm justify-center transition-[z-index] delay-700 duration-0 md:h-[30rem] md:max-w-lg md:hover:z-20 md:hover:delay-0">
+			<div aria-hidden className={`${backdrop} ${glow}`} />
+			{children}
+		</div>
+	)
+}
 
 /** First visit to the home page: the portfolio stays underneath, the other door leaves for /recursos. */
 export function DoorChooser() {
@@ -42,13 +53,15 @@ export function DoorChooser() {
 		>
 			{/* One half per side of the brand: stacked on phones, side by side from md up. */}
 			<div className="flex min-h-full flex-col md:flex-row">
-				<div className="group paper-grid relative flex flex-1 items-center justify-center p-3 md:p-8 md:hover:z-20">
-						<div aria-hidden className={`${backdrop} glow-accent`} />
-					<PortfolioCard onChoose={stay} />
+				<div className="paper-grid flex flex-1 items-center justify-center p-3 md:p-8">
+					<Door glow="glow-accent">
+						<PortfolioCard onChoose={stay} />
+					</Door>
 				</div>
-				<div className={`${joshueFonts} group md-grid relative flex flex-1 items-center justify-center p-3 md:p-8 md:hover:z-20`}>
-						<div aria-hidden className={`${backdrop} glow-md`} />
-					<JoshueCard onChoose={markDoorChosen} />
+				<div className={`${joshueFonts} md-grid flex flex-1 items-center justify-center p-3 md:p-8`}>
+					<Door glow="glow-md">
+						<JoshueCard onChoose={markDoorChosen} />
+					</Door>
 				</div>
 			</div>
 		</dialog>
