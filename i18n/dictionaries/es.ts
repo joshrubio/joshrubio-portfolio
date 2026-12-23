@@ -6,7 +6,7 @@ const es: Dictionary = {
 		description: "Josh D. Rubio - Diseñador de producto y desarrollador web con IA. Creo experiencias web intuitivas y centradas en el contenido con Next.js, WordPress y buenas prácticas de UX.",
 		ogLocale: "es_ES",
 	},
-	nav: { home: "Inicio", services: "Servicios", portfolio: "Portfolio", pricing: "Precios", blog: "Blog", contact: "Contacto" },
+	nav: { home: "Inicio", services: "Servicios", portfolio: "Portfolio", pricing: "Precios", blog: "Blog", resources: "Recursos", contact: "Contacto" },
 	language: {
 		label: "Idioma",
 		names: { en: "English", es: "Español" },

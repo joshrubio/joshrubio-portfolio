@@ -57,7 +57,7 @@ npm run dev
 # Build for production
 npm run build
 
-# Serve the last build with the Worker
+# Serve the last build as Cloudflare would
 npm start
 
 # Run ESLint
@@ -69,7 +69,8 @@ npm run lint
 ```
 josh-portfolio/
 ├── app/                    # Next.js app directory
-│   └── (site)/[lang]/     # Every page lives here: en (no prefix) and es
+│   ├── (recursos)/recursos/  # joshue.md resources: Spanish only, its own layout
+│   └── (site)/[lang]/     # Every portfolio page lives here: en (no prefix) and es
 │       ├── projects/<slug>/   # Individual project pages
 │       ├── blog/[id]/         # Blog articles
 │       ├── work/ ...          # Portfolio, blog list, services, pricing
@@ -86,7 +87,7 @@ josh-portfolio/
 │   ├── projects.ts       # Single source of truth for all projects
 │   └── projects.es.ts    # Spanish text of the project cards
 ├── i18n/                 # Languages: config, dictionaries (en.ts, es.ts), provider, preferences
-├── worker/               # Cloudflare Worker: languages and old addresses
+├── scripts/              # Build steps: static export fixes and old addresses
 ├── public/               # Static assets
 │   └── assets/imgs/projects/<slug>/   # Thumbnail and case-study images per project
 ├── package.json          # Dependencies and scripts
@@ -121,13 +122,15 @@ Projects are defined once in `data/projects.ts` and rendered automatically in th
 
 ## 🌐 Languages
 
-The site has English (default, no prefix, so every existing URL is unchanged) and Spanish under `/es`. The pages live in `app/(site)/[lang]/` and are exported as static files under `/en` and `/es`; `worker/index.js` serves unprefixed paths from `/en` and redirects `/en/...` to the unprefixed path. `next dev` gets the same rules from `next.config.mjs`.
+The site has English (default, no prefix, so every existing URL is unchanged) and Spanish under `/es`. The pages live in `app/(site)/[lang]/` and are exported as static files under `/en` and `/es`; `scripts/static-root.mjs` then moves the English files to the root and writes `out/_redirects` (`/en/...` and old addresses). `next dev` gets the same rules from `next.config.mjs`.
+
+`/recursos` is a separate, Spanish-only section. The first visit to `/` asks which side to see and remembers the answer in `localStorage` (`door-chosen`).
 
 - **Translated:** the site chrome (menu, footer, language switch), the home page, `/work` and the project cards. Strings live in `i18n/dictionaries/en.ts` and `es.ts`, which must have the same shape (TypeScript enforces it). Internal links go through `components/atoms/LocaleLink.tsx`, which adds the `/es` prefix.
 - **English only:** case studies, blog posts, services and pricing. Their chrome is in the chosen language.
 - **Switch:** `EN | ES` in the navbar. Choosing Spanish shows a notice the first time (saying that most content is English and where the translate button is); it is remembered in `localStorage`.
 - **Translate button (navbar):** translates the content of the current page with the browser's built-in Translator API (on the device, Chrome 138+ and desktop Edge), or opens Google Translate where the API is missing. The first click also shows a module explaining it. The browser remembers the visitor's language (`localStorage`: `preferred-language`); when a later page is in another language, a dialog offers to translate it (with "always translate" and "not now" options; any answer silences the offer for 30 days). No extra permanent button is needed.
-- **Adding a language:** add it to `i18n/config.ts`, create its dictionary and its `projects.<code>.ts`, and check `worker/index.js`.
+- **Adding a language:** add it to `i18n/config.ts`, create its dictionary and its `projects.<code>.ts`, and check `scripts/static-root.mjs`.
 
 ### Adding projects with Claude Code
 
@@ -136,13 +139,15 @@ The workflow above is also captured as a project skill, `.claude/skills/update-p
 ### Deployment (Cloudflare Workers)
 
 ```bash
-# Build the static site into out/ and serve it with the Worker on this machine
+# Build the static site into out/ and serve it on this machine
 npm run preview
 
 # Publish to Cloudflare (asks you to sign in the first time)
 npm run build
 npx wrangler deploy
 ```
+
+The site has no Worker script, so visits do not use the account's Workers quota. Redirecting `joshrubio.es` to `www.joshrubio.es` needs a Redirect Rule in the Cloudflare dashboard.
 
 ## 🔧 Configuration
 

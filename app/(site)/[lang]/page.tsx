@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation"
 
+import { DoorChooser } from "@/components/molecules/DoorChooser"
 import { HomeBlog } from "@/components/organisms/HomeBlog"
 import { HomeBrands } from "@/components/organisms/HomeBrands"
 import { HomeContact } from "@/components/organisms/HomeContact"
@@ -28,6 +29,7 @@ export default async function Home({ params }: HomeProps) {
 
 	return (
 		<>
+			{lang === "en" && <DoorChooser />}
 			<HomeHero copy={home.hero} />
 			<HomeStats labels={home.stats} values={computeHomeStats(projects)} />
 			<HomeServices copy={home.services} />

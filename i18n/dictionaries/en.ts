@@ -6,7 +6,7 @@ const en = {
 		description: "Josh D. Rubio - Product Designer & AI-Driven Web Developer. Crafting intuitive, content-driven web experiences with Next.js, WordPress, and modern UX practices.",
 		ogLocale: "en_US",
 	},
-	nav: { home: "Home", services: "Services", portfolio: "Portfolio", pricing: "Pricing", blog: "Blog", contact: "Contact" },
+	nav: { home: "Home", services: "Services", portfolio: "Portfolio", pricing: "Pricing", blog: "Blog", resources: "Recursos", contact: "Contact" },
 	language: {
 		label: "Language",
 		names: { en: "English", es: "Español" },

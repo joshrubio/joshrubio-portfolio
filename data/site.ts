@@ -21,6 +21,7 @@ export const navItems: readonly NavItem[] = [
 	{ key: "portfolio", href: "/work" },
 	{ key: "pricing", href: "/pricing" },
 	{ key: "blog", href: "/blog-list" },
+	{ key: "resources", href: "/recursos" },
 	{ key: "contact", href: "/#contact" },
 ]
 

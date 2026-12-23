@@ -9,6 +9,17 @@ const siteUrl =
 
 const shareImage = { url: "/assets/imgs/og-image.png", width: 1200, height: 630, alt: "Josh D. Rubio, Product Designer and Fullstack Developer" }
 
+export function buildResourcesMetadata(): Metadata {
+	const title = "Recursos | joshue.md"
+	const description = "Guías, descargas, vídeos y enlaces de joshue.md."
+	return {
+		metadataBase: new URL(siteUrl),
+		title,
+		description,
+		openGraph: { title, description, type: "website", siteName: "joshue.md", locale: "es_ES", images: [shareImage] },
+	}
+}
+
 export function buildSiteMetadata(lang: Locale): Metadata {
 	const { title, description, ogLocale } = getDictionary(lang).meta
 	return {

@@ -1,13 +1,10 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "joshrubio-portfolio",
-	"main": "worker/index.js",
 	"compatibility_date": "2026-12-01",
+	// Static files only, with no Worker script: visits do not use the account's Workers quota.
 	"assets": {
 		"directory": "out",
-		"binding": "ASSETS",
-		"not_found_handling": "404-page",
-		// Images, fonts and build files are served directly and do not count as Worker requests.
-		"run_worker_first": ["/*", "!/_next/*", "!/assets/*"]
+		"not_found_handling": "404-page"
 	}
 }

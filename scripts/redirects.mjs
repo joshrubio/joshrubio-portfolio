@@ -1,4 +1,4 @@
-// Old addresses, shared by the Worker (production) and next.config.mjs (next dev).
+// Old addresses, used by next dev (next.config.mjs) and written to out/_redirects by the build.
 const retiredTemplatePages = ["/index-2", "/index-3", "/work-single", "/legacy-home"]
 const redirectedToBlog = ["/blog", "/blog-details"]
 

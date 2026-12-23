@@ -12,11 +12,12 @@ export function stripLocale(pathname: string): string {
 
 /**
  * Prefixes an internal path with the language. English is the default and has no prefix,
- * so existing URLs do not change. External links, anchors and mailto/tel are returned as they are.
+ * so existing URLs do not change. External links, anchors and mailto/tel are returned as they are,
+ * and so is /recursos, which exists only in Spanish.
  */
 export function localePath(lang: Locale, href: string): string {
 	if (!href.startsWith("/") || href.startsWith("//")) return href
-	if (lang === defaultLocale) return href
+	if (lang === defaultLocale || /^\/recursos(?=[/?#]|$)/.test(href)) return href
 	if (href === "/") return `/${lang}`
 	if (href.startsWith("/#") || href.startsWith("/?")) return `/${lang}${href.slice(1)}`
 	return `/${lang}${href}`

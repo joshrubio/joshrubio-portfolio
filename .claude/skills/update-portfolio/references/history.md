@@ -92,6 +92,7 @@ Learned from `git log` of this repo. **Append a new entry at the end of every pa
 
 ## Move to Cloudflare Workers (branch joshue.md)
 
-- Static export plus `worker/`; `proxy.ts` removed; `next/image` unoptimized. Do not merge into `main` while Vercel still serves the domain.
+- Static export with no Worker (`scripts/static-root.mjs` puts English at the root), so visits use no Workers quota; `proxy.ts` removed; `next/image` unoptimized. Do not merge into `main` while Vercel still serves the domain.
 - On Windows the export writes prefetch files as nested folders; `scripts/flatten-segments.mjs` renames them.
 - The home portrait no longer tilts on hover (the user asked).
+- `/recursos` (Spanish, joshue.md) and the first-visit chooser between it and the portfolio (`DoorChooser`).

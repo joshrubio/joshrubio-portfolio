@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/flatten-segments.mjs",
+    "build": "next build && node scripts/flatten-segments.mjs && node scripts/static-root.mjs",
     "start": "wrangler dev",
     "preview": "npm run build && wrangler dev",
     "lint": "eslint .",

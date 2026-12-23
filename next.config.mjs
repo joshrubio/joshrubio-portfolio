@@ -1,9 +1,9 @@
-import { redirects } from "./worker/redirects.mjs"
+import { redirects } from "./scripts/redirects.mjs"
 
 const isDev = process.env.NODE_ENV === "development"
 
-// The build is a static export served by Cloudflare, where worker/index.js handles languages
-// and old addresses. next dev has no Worker, so the same rules are declared here for it.
+// The build is a static export served by Cloudflare as plain files: scripts/static-root.mjs
+// puts English at the root. next dev skips that step, so the same rules are declared here.
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	images: { unoptimized: true },
@@ -20,7 +20,7 @@ const nextConfig = {
 					return {
 						beforeFiles: [
 							{ source: "/", destination: "/en" },
-							{ source: "/:path((?!es$|es/|en$|en/|_next/|assets/|__next)[^.]*)", destination: "/en/:path" },
+							{ source: "/:path((?!es$|es/|en$|en/|recursos$|recursos/|_next/|assets/|__next)[^.]*)", destination: "/en/:path" },
 						],
 					}
 				},
