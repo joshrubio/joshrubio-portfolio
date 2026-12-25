@@ -2,6 +2,10 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "joshrubio-portfolio",
 	"compatibility_date": "2026-12-01",
+	"routes": [
+		{ "pattern": "www.joshrubio.es", "custom_domain": true },
+		{ "pattern": "joshrubio.es", "custom_domain": true }
+	],
 	// Static files only, with no Worker script: visits do not use the account's Workers quota.
 	"assets": {
 		"directory": "out",
